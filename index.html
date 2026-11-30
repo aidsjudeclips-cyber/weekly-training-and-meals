@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Weekly Training &amp; Meals</title>
+<title>Molly’s weekly training and meals</title>
 <style>
 :root{font-family:system-ui,sans-serif;color:#16332a;background:#f3f6f1;line-height:1.5;color-scheme:light}
 *{box-sizing:border-box}body{margin:0}header{background:#103c32;color:#fff;padding:2rem max(1rem,calc((100% - 660px)/2));border-bottom:5px solid #c7e687}
@@ -12,25 +12,25 @@ article,aside,details,.summary{background:white;border:1px solid #d4ded4;border-
 progress{width:100%;accent-color:#165343;height:1rem}.row{display:grid;grid-template-columns:2.9rem minmax(0,1fr) minmax(0,1fr) 3rem;gap:.55rem;align-items:end;padding:.55rem 0;border-top:1px solid #e0e8e0}.row span{align-self:center;font-size:.9rem}
 label{font-size:.88rem;display:grid;gap:.2rem}input[type=number]{width:100%;min-width:0;height:44px;border:1px solid #789281;border-radius:.5rem;padding:.35rem;color:inherit;background:white;font-size:1rem}
 input[type=checkbox]{appearance:none;border:1px solid #71897b;border-radius:.5rem;width:44px;height:44px;margin:0;background:white;cursor:pointer}input[type=checkbox]:checked{background:#165343;color:white}input[type=checkbox]:checked::after{content:'✓';display:grid;place-items:center;height:100%;font-size:1.4rem}small{display:block;color:#456255}summary{cursor:pointer;padding:.3rem 0;font-weight:700}li{margin:.3rem 0}#status{min-height:1.6rem;margin-top:.5rem}#warning:empty{display:none}
-.site-nav{position:sticky;top:0;z-index:2;background:#f3f6f1;padding:.65rem 0}.site-nav a,.meal-nav a{color:#165343;font-weight:700;padding:.6rem .75rem;background:white;border:1px solid #71897b;border-radius:.65rem}.meal-nav{margin:1rem 0}#nutrition{margin-top:2.5rem}#training,#nutrition,#nutrition section{scroll-margin-top:6rem}#nutrition section{background:white;border:1px solid #d4ded4;border-radius:1rem;padding:1rem;margin:1rem 0}.meal{border-top:1px solid #d4ded4;padding:.75rem 0;break-inside:avoid}.macro{color:#38614e;font-weight:650}@media print{#training,.site-nav,.meal-nav{display:none}.day{break-before:page}}</style>
-<header><h1>Weekly Training &amp; Meals</h1><p>Volleyball Mon &amp; Wed · Strength Tue, Thu &amp; Sat</p></header>
-<main><nav class="site-nav" aria-label="Site sections"><a href="#training">Workout tracker</a><a href="#nutrition">Seven-day meal plan</a></nav><section id="training" aria-label="Workout tracker">
+.week{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.35rem}.week li{display:grid;grid-template-columns:6.3rem 1fr;gap:.5rem;margin:0;padding:.45rem .65rem;background:white;border-radius:.4rem}.cardio{grid-template-columns:4.5rem minmax(0,1fr) 3rem}#training{margin-top:2rem}#tabs{gap:.35rem}#tabs button{padding:.4rem .5rem}#week p{margin-bottom:.7rem}a{color:#165343}.site-nav{position:sticky;top:0;z-index:2;background:#f3f6f1;padding:.65rem 0}.site-nav a,.meal-nav a{font-weight:700;padding:.5rem .6rem;background:white;border:1px solid #71897b;border-radius:.65rem}.meal-nav{margin:1rem 0}#nutrition{margin-top:2.5rem}#week,#training,#nutrition,#nutrition section{scroll-margin-top:5.5rem}#nutrition section{background:white;border:1px solid #d4ded4;border-radius:1rem;padding:1rem;margin:1rem 0}.meal{border-top:1px solid #d4ded4;padding:.75rem 0;break-inside:avoid}.macro{color:#38614e;font-weight:650}@media print{#training,.site-nav,.meal-nav{display:none}.day{break-before:page}}</style>
+<header><h1>Molly, plan your week</h1><p>Volleyball Monday and Wednesday · Flexible training Tuesday, Wednesday and Friday</p></header>
+<main><nav class="site-nav" aria-label="Site sections"><a href="#week">Your week</a><a href="#training">Workout log</a><a href="#nutrition">Meal plan</a></nav><section id="week" aria-labelledby="week-title"><h2 id="week-title">Your week at a glance</h2><ul class="week"><li><strong>Monday</strong><span>Volleyball · busy day</span></li><li><strong>Tuesday</strong><span>Full-body lift A · optional easy run</span></li><li><strong>Wednesday</strong><span>Volleyball · optional upper-body lift</span></li><li><strong>Thursday</strong><span>Busy day · easy movement</span></li><li><strong>Friday</strong><span>Full-body lift B · optional easy run</span></li><li><strong>Saturday</strong><span>Easy walk or rest</span></li><li><strong>Sunday</strong><span>Optional easy run</span></li></ul><p>Use Tuesday and Friday as your two full-body lifting days when you can. Wednesday’s short upper-body lift is optional alongside volleyball. If you swap a lift for cardio, pick up with the next scheduled lift. Keep Saturday free of gym sessions.</p><p>Your recent runs are 1–3 miles about three times a week. Tuesday, Friday and Sunday are your running slots if you feel recovered. Start a combined lift-and-run day near the low end of that distance. Run at a pace where you can talk comfortably, even when that means going slower than your usual pace. If you try a short jog after volleyball, use it in place of one of those runs and skip it after a hard match.</p><p>The Bettendorf Family YMCA lists a strength and cardio center and an indoor track. Use the track, a treadmill, or an easy bike session when you want lower-impact cardio. Check the floor for individual stations and use the swaps below if you need them. <a href="https://www.ymcaimv.org/locations/bettendorf-family-ymca/">Bettendorf Family YMCA</a></p></section><section id="training" aria-label="Workout tracker"><h2>Your workout tracker</h2>
 <nav aria-label="Choose a workout" id="tabs"></nav>
-<section class="summary"><h2 id="title"></h2><p id="count" aria-live="polite"></p><progress id="progress" aria-label="Completed sets"></progress></section>
+<section class="summary"><h2 id="title"></h2><p id="count" aria-live="polite"></p><progress id="progress" aria-label="Completed items"></progress></section>
 <aside><p id="recovery"></p><small>Warm up for 5–7 min, then do a light practice set on the first lift. Leave 2–3 reps in reserve. Start with two work sets if needed. When every set reaches the top of its range with good form, increase the load a little next time.</small></aside>
 <p id="warning" role="alert"></p><div id="exercises"></div>
 <div class="actions"><button class="primary" id="save">Save session</button><button id="reset">Reset current workout</button></div>
 <p id="status" role="status"></p>
 <section aria-labelledby="historyTitle"><h2 id="historyTitle">Session history</h2><div id="history"></div><button id="clear">Clear history</button></section>
-<details><summary>Storage and weekly schedule</summary><p>Monday and Wednesday volleyball. Friday rest or Pilates. Sunday rest or easy walking. This exercise list reconstructs the earlier lower, upper and full-body split.</p><p>Workout drafts and saved sessions stay in this browser on this device. Clearing browser data, moving to a hosted URL, or changing browsers can make those records unavailable. Local file previews and private browsing may block storage. Save a session before resetting to keep it in history.</p></details>
-</section><section id="nutrition" aria-labelledby="nutrition-title"><h2 id="nutrition-title">Seven-day meal plan</h2><p class="macro">Daily average · 2,114 kcal · 130 g protein · 249 g carbs · 72 g fat</p>
+<details><summary>How your log is stored</summary><p>Your workout drafts and saved sessions stay in this browser on this device. Clearing browser data, moving to a hosted URL, or changing browsers can make those records unavailable. Local file previews and private browsing may block storage. Save a session before resetting to keep it in history.</p></details>
+</section><section id="nutrition" aria-labelledby="nutrition-title"><h2 id="nutrition-title">Your seven-day meal plan</h2><p class="macro">Daily average · 2,114 kcal · 130 g protein · 249 g carbs · 72 g fat</p>
 <nav class="meal-nav" aria-label="Plan sections"><a href="#Monday">Monday</a><a href="#Tuesday">Tuesday</a><a href="#Wednesday">Wednesday</a><a href="#Thursday">Thursday</a><a href="#Friday">Friday</a><a href="#Saturday">Saturday</a><a href="#Sunday">Sunday</a><a href="#prep">Batch prep</a><a href="#groceries">Grocery list</a></nav>
 <section><h2>Portions and training days</h2>
-<p>This plan uses the requested starting point of about 2,100 kcal and 125–140 g protein for an active adult. It assumes one person, an omnivorous diet, and no reported food allergies or dietary restrictions. Calories and macros are estimates from typical food values and package labels. Brands, cuts, and portion measurement change the totals.</p>
+<p>Start around 2,100 kcal and 125–140 g protein per day. Your portions are for one person and assume you eat meat, fish, and dairy and have no food restrictions. Calories and macros are estimates. Your brands, portions, and cooking methods will change them.</p>
 <p>Weigh meat, fish, potatoes, rice and pasta <strong>after cooking</strong>. Oats are measured dry. Beans and tuna are measured drained. Produce is measured as served. Use the listed oil per serving and add seasonings to taste. All recipes serve one unless you multiply them for batch prep.</p>
-<p>Monday and Wednesday assume later-day volleyball. Move the banana and toast to roughly 60–90 minutes before play if that timing feels comfortable, and serve dinner afterward. If dinner is earlier, split it around practice. On lifting days, move the snack to suit the workout. For long sessions or extra hunger, add a banana or an extra ½ cup cooked rice (roughly 100 kcal). Treat the target as a starting estimate and revisit it based on hunger, energy, recovery and weight trend over a few weeks. Persistent fatigue, declining performance or menstrual changes are reasons to reassess intake with a clinician or sports dietitian.</p>
+<p>On Monday and Wednesday, move your banana and toast to about 60–90 minutes before volleyball if that feels comfortable. Take water with you. When you lift and run on the same day, play a long match, or feel unusually hungry, add a banana or ½ cup cooked rice (roughly 100 kcal each). Optional extras are outside the totals below. Use hunger, energy, recovery, and your weight trend over a few weeks to judge whether the starting portions suit you. If you have persistent fatigue, a drop in performance, or menstrual changes, discuss your intake with a clinician or sports dietitian.</p>
 </section>
-<section class="day" id="Monday"><h2>Monday · Volleyball</h2><p class="macro">2,125 kcal · 125 g protein · 265 g carbs · 67 g fat</p><div class="meal"><h3>Breakfast · Berry overnight oats</h3><p>½ cup rolled oats (40 g), 170 g plain 2% Greek yogurt, ½ cup 2% milk, ¾ cup berries, 1 tbsp chia, 2 tsp maple syrup.</p><p>Stir in a jar and chill overnight. Add berries before eating.</p><p class="macro">460 kcal · 30 g protein · 59 g carbs · 13 g fat</p></div><div class="meal"><h3>Lunch · Chicken rice bowl</h3><p>100 g chicken breast, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 50 g avocado, 1 tsp olive oil, 2 tbsp salsa.</p><p>Season chicken with cumin and paprika. Roast or pan-cook to 165°F. Sauté the peppers and onions in the oil and assemble.</p><p class="macro">550 kcal · 43 g protein · 59 g carbs · 16 g fat</p></div><div class="meal"><h3>Snack · Banana & jam toast</h3><p>1 banana, 1 slice whole-grain toast, 1 tbsp jam.</p><p>Have this roughly 60–90 min before volleyball if it sits well. Drink water before and during play.</p><p class="macro">250 kcal · 5 g protein · 58 g carbs · 2 g fat</p></div><div class="meal"><h3>Dinner · Lemon salmon, potatoes & broccoli</h3><p>140 g salmon, 275 g potatoes, 1½ cups broccoli, 2 tsp olive oil, lemon.</p><p>Roast diced potatoes with half the oil at 425°F for 15 min. Add broccoli and salmon with remaining oil and lemon. Roast until potatoes soften and salmon reaches 145°F, about 12–15 min more.</p><p class="macro">680 kcal · 44 g protein · 68 g carbs · 26 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Vanilla ice cream</h3><p>About ⅔ cup (90 g) vanilla ice cream.</p><p>Scoop into a bowl.</p><p class="macro">185 kcal · 3 g protein · 21 g carbs · 10 g fat</p></div></section><section class="day" id="Tuesday"><h2>Tuesday · Lower body & core</h2><p class="macro">2,103 kcal · 133 g protein · 246 g carbs · 69 g fat</p><div class="meal"><h3>Breakfast · Eggs, avocado toast & orange</h3><p>2 eggs, 2 slices whole-grain bread, 50 g avocado, 1 orange, 100 g plain 2% Greek yogurt.</p><p>Scramble eggs in a nonstick pan. Mash avocado onto toast and serve with orange and yogurt.</p><p class="macro">530 kcal · 31 g protein · 58 g carbs · 20 g fat</p></div><div class="meal"><h3>Lunch · Chicken hummus wrap & grapes</h3><p>1 large whole-wheat tortilla (about 70 g), 90 g chicken breast, 3 tbsp hummus, 1 cup shredded lettuce and cucumber, ½ cup grapes.</p><p>Spread hummus on the tortilla, layer chicken and vegetables, roll, and pack grapes separately.</p><p class="macro">503 kcal · 37 g protein · 56 g carbs · 14 g fat</p></div><div class="meal"><h3>Snack · Cottage cheese, pineapple & crackers</h3><p>150 g 2% cottage cheese, ¾ cup pineapple, 28 g whole-grain crackers.</p><p>Serve cottage cheese with pineapple. Pack crackers separately.</p><p class="macro">325 kcal · 20 g protein · 43 g carbs · 9 g fat</p></div><div class="meal"><h3>Dinner · Turkey marinara pasta</h3><p>100 g 93% lean ground turkey, 1½ cups whole-wheat pasta, ½ cup marinara, 1 cup spinach, 1 tsp olive oil, 10 g Parmesan.</p><p>Brown turkey in oil to 165°F. Add marinara and spinach, simmer 5 min, then toss with pasta and Parmesan.</p><p class="macro">610 kcal · 43 g protein · 70 g carbs · 18 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Dark chocolate & strawberries</h3><p>15 g dark chocolate, 1 cup strawberries.</p><p>Serve together.</p><p class="macro">135 kcal · 2 g protein · 19 g carbs · 8 g fat</p></div></section><section class="day" id="Wednesday"><h2>Wednesday · Volleyball</h2><p class="macro">2,140 kcal · 125 g protein · 277 g carbs · 67 g fat</p><div class="meal"><h3>Breakfast · Apple granola yogurt bowl</h3><p>240 g plain 2% Greek yogurt, 35 g granola, 1 apple, 1 tbsp almond butter.</p><p>Dice the apple and spoon everything into a bowl.</p><p class="macro">530 kcal · 31 g protein · 61 g carbs · 22 g fat</p></div><div class="meal"><h3>Lunch · Turkey taco bowl</h3><p>100 g 93% lean ground turkey, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 30 g avocado, 15 g cheddar, 2 tbsp salsa.</p><p>Brown turkey with cumin and paprika to 165°F. Soften the vegetables in the same pan with a splash of water. Assemble and top with cheddar.</p><p class="macro">575 kcal · 42 g protein · 58 g carbs · 19 g fat</p></div><div class="meal"><h3>Snack · Banana & jam toast</h3><p>1 banana, 1 slice whole-grain toast, 1 tbsp jam.</p><p>Have this roughly 60–90 min before volleyball if it sits well. Drink water before and during play.</p><p class="macro">250 kcal · 5 g protein · 58 g carbs · 2 g fat</p></div><div class="meal"><h3>Dinner · Chicken veggie stir-fry</h3><p>110 g chicken breast, 1¼ cups rice, 1½ cups stir-fry vegetables, 2 tsp sesame oil, 1 tbsp low-sodium soy sauce, 1 tsp honey.</p><p>Sauté bite-size chicken in oil to 165°F. Add vegetables and cook until crisp-tender. Add soy sauce and honey, then serve over rice.</p><p class="macro">600 kcal · 44 g protein · 79 g carbs · 14 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Vanilla ice cream</h3><p>About ⅔ cup (90 g) vanilla ice cream.</p><p>Scoop into a bowl.</p><p class="macro">185 kcal · 3 g protein · 21 g carbs · 10 g fat</p></div></section><section class="day" id="Thursday"><h2>Thursday · Upper body & core</h2><p class="macro">2,100 kcal · 131 g protein · 234 g carbs · 77 g fat</p><div class="meal"><h3>Breakfast · Banana peanut butter oats</h3><p>½ cup rolled oats (40 g), ¾ cup 2% milk, 1 banana, 1 tbsp peanut butter, 100 g plain 2% Greek yogurt.</p><p>Simmer oats in milk until thick, about 5 min. Top with banana, peanut butter and yogurt.</p><p class="macro">520 kcal · 25 g protein · 71 g carbs · 17 g fat</p></div><div class="meal"><h3>Lunch · Tuna and white bean toast</h3><p>100 g drained light tuna in water, ½ cup drained white beans, 2 slices whole-grain bread, 1 cup chopped tomato and cucumber, 1 tbsp olive oil, lemon.</p><p>Toss tuna, beans and vegetables with oil and lemon. Serve over toast.</p><p class="macro">530 kcal · 42 g protein · 54 g carbs · 17 g fat</p></div><div class="meal"><h3>Snack · Yogurt, apple & almonds</h3><p>170 g plain 2% Greek yogurt, 1 apple, 20 g almonds.</p><p>Pack separately and eat when hungry or after lifting if dinner is later.</p><p class="macro">335 kcal · 22 g protein · 34 g carbs · 14 g fat</p></div><div class="meal"><h3>Dinner · Turkey marinara pasta</h3><p>100 g 93% lean ground turkey, 1 cup whole-wheat pasta, ½ cup marinara, 1 cup spinach, 1 tsp olive oil, 10 g Parmesan.</p><p>Brown turkey in oil to 165°F. Add marinara and spinach, simmer 5 min, then toss with pasta and Parmesan.</p><p class="macro">520 kcal · 39 g protein · 51 g carbs · 17 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Dark chocolate & strawberries</h3><p>25 g dark chocolate, 1 cup strawberries.</p><p>Serve together.</p><p class="macro">195 kcal · 3 g protein · 24 g carbs · 12 g fat</p></div></section><section class="day" id="Friday"><h2>Friday · Rest or Pilates</h2><p class="macro">2,118 kcal · 133 g protein · 235 g carbs · 78 g fat</p><div class="meal"><h3>Breakfast · Berry overnight oats</h3><p>½ cup rolled oats (40 g), 170 g plain 2% Greek yogurt, ½ cup 2% milk, ¾ cup berries, 1 tbsp chia, 2 tsp maple syrup.</p><p>Stir in a jar and chill overnight. Add berries before eating.</p><p class="macro">460 kcal · 30 g protein · 59 g carbs · 13 g fat</p></div><div class="meal"><h3>Lunch · Chicken hummus wrap & grapes</h3><p>1 large whole-wheat tortilla (about 70 g), 90 g chicken breast, 3 tbsp hummus, 1 cup shredded lettuce and cucumber, 1 cup grapes.</p><p>Spread hummus on the tortilla, layer chicken and vegetables, roll, and pack grapes separately.</p><p class="macro">555 kcal · 38 g protein · 70 g carbs · 14 g fat</p></div><div class="meal"><h3>Snack · Yogurt, apple & almonds</h3><p>170 g plain 2% Greek yogurt, 1 apple, 20 g almonds.</p><p>Pack separately and eat when hungry or after lifting if dinner is later.</p><p class="macro">335 kcal · 22 g protein · 34 g carbs · 14 g fat</p></div><div class="meal"><h3>Dinner · Beef tacos & corn</h3><p>100 g 90% lean ground beef, 2 small corn tortillas, ½ cup corn, 30 g avocado, 20 g cheddar, ½ cup shredded lettuce, 2 tbsp salsa.</p><p>Brown beef with cumin and paprika to 160°F, microwave the corn, and warm tortillas in a dry skillet. Assemble the tacos and serve with corn.</p><p class="macro">573 kcal · 40 g protein · 48 g carbs · 25 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Dark chocolate & strawberries</h3><p>25 g dark chocolate, 1 cup strawberries.</p><p>Serve together.</p><p class="macro">195 kcal · 3 g protein · 24 g carbs · 12 g fat</p></div></section><section class="day" id="Saturday"><h2>Saturday · Full body</h2><p class="macro">2,130 kcal · 128 g protein · 229 g carbs · 80 g fat</p><div class="meal"><h3>Breakfast · Eggs, avocado toast & orange</h3><p>2 eggs, 2 slices whole-grain bread, 50 g avocado, 1 orange, 100 g plain 2% Greek yogurt.</p><p>Scramble eggs in a nonstick pan. Mash avocado onto toast and serve with orange and yogurt.</p><p class="macro">530 kcal · 31 g protein · 58 g carbs · 20 g fat</p></div><div class="meal"><h3>Lunch · Turkey taco bowl</h3><p>100 g 93% lean ground turkey, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 30 g avocado, 15 g cheddar, 2 tbsp salsa.</p><p>Brown turkey with cumin and paprika to 165°F. Soften the vegetables in the same pan with a splash of water. Assemble and top with cheddar.</p><p class="macro">575 kcal · 42 g protein · 58 g carbs · 19 g fat</p></div><div class="meal"><h3>Snack · Milk & pear</h3><p>1 cup 2% milk, 1 pear.</p><p>Pack the pear and have the milk chilled.</p><p class="macro">225 kcal · 9 g protein · 39 g carbs · 5 g fat</p></div><div class="meal"><h3>Dinner · Lemon salmon, potatoes & broccoli</h3><p>140 g salmon, 200 g potatoes, 1½ cups broccoli, 2 tsp olive oil, lemon.</p><p>Roast diced potatoes with half the oil at 425°F for 15 min. Add broccoli and salmon with remaining oil and lemon. Roast until potatoes soften and salmon reaches 145°F, about 12–15 min more.</p><p class="macro">615 kcal · 43 g protein · 53 g carbs · 26 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Vanilla ice cream</h3><p>About ⅔ cup (90 g) vanilla ice cream.</p><p>Scoop into a bowl.</p><p class="macro">185 kcal · 3 g protein · 21 g carbs · 10 g fat</p></div></section><section class="day" id="Sunday"><h2>Sunday · Rest or easy walking</h2><p class="macro">2,080 kcal · 134 g protein · 255 g carbs · 66 g fat</p><div class="meal"><h3>Breakfast · Apple granola yogurt bowl</h3><p>240 g plain 2% Greek yogurt, 35 g granola, 1 apple, 1 tbsp almond butter.</p><p>Dice the apple and spoon everything into a bowl.</p><p class="macro">530 kcal · 31 g protein · 61 g carbs · 22 g fat</p></div><div class="meal"><h3>Lunch · Chicken rice bowl</h3><p>100 g chicken breast, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 50 g avocado, 1 tsp olive oil, 2 tbsp salsa.</p><p>Season chicken with cumin and paprika. Roast or pan-cook to 165°F. Sauté the peppers and onions in the oil and assemble.</p><p class="macro">550 kcal · 43 g protein · 59 g carbs · 16 g fat</p></div><div class="meal"><h3>Snack · Milk & pear</h3><p>1 cup 2% milk, 1 pear.</p><p>Pack the pear and have the milk chilled.</p><p class="macro">225 kcal · 9 g protein · 39 g carbs · 5 g fat</p></div><div class="meal"><h3>Dinner · Chicken veggie stir-fry</h3><p>110 g chicken breast, 1¼ cups rice, 1½ cups stir-fry vegetables, 2 tsp sesame oil, 1 tbsp low-sodium soy sauce, 1 tsp honey.</p><p>Sauté bite-size chicken in oil to 165°F. Add vegetables and cook until crisp-tender. Add soy sauce and honey, then serve over rice.</p><p class="macro">600 kcal · 44 g protein · 79 g carbs · 14 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Peanut butter toast</h3><p>1 slice whole-grain toast, 1 tbsp peanut butter.</p><p>Spread peanut butter onto toast.</p><p class="macro">175 kcal · 7 g protein · 17 g carbs · 9 g fat</p></div></section>
+<section class="day" id="Monday"><h2>Monday · Volleyball · busy day</h2><p class="macro">2,125 kcal · 125 g protein · 265 g carbs · 67 g fat</p><p>If you have time, do a 10–15 minute easy walk or a few minutes of mobility. Use your banana and jam toast before volleyball, then have salmon and potatoes afterward.</p><div class="meal"><h3>Breakfast · Berry overnight oats</h3><p>½ cup rolled oats (40 g), 170 g plain 2% Greek yogurt, ½ cup 2% milk, ¾ cup berries, 1 tbsp chia, 2 tsp maple syrup.</p><p>Stir in a jar and chill overnight. Add berries before eating.</p><p class="macro">460 kcal · 30 g protein · 59 g carbs · 13 g fat</p></div><div class="meal"><h3>Lunch · Chicken rice bowl</h3><p>100 g chicken breast, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 50 g avocado, 1 tsp olive oil, 2 tbsp salsa.</p><p>Season chicken with cumin and paprika. Roast or pan-cook to 165°F. Sauté the peppers and onions in the oil and assemble.</p><p class="macro">550 kcal · 43 g protein · 59 g carbs · 16 g fat</p></div><div class="meal"><h3>Snack · Banana & jam toast</h3><p>1 banana, 1 slice whole-grain toast, 1 tbsp jam.</p><p>Have this roughly 60–90 min before volleyball if it sits well. Drink water before and during play.</p><p class="macro">250 kcal · 5 g protein · 58 g carbs · 2 g fat</p></div><div class="meal"><h3>Dinner · Lemon salmon, potatoes & broccoli</h3><p>140 g salmon, 275 g potatoes, 1½ cups broccoli, 2 tsp olive oil, lemon.</p><p>Roast diced potatoes with half the oil at 425°F for 15 min. Add broccoli and salmon with remaining oil and lemon. Roast until potatoes soften and salmon reaches 145°F, about 12–15 min more.</p><p class="macro">680 kcal · 44 g protein · 68 g carbs · 26 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Vanilla ice cream</h3><p>About ⅔ cup (90 g) vanilla ice cream.</p><p>Scoop into a bowl.</p><p class="macro">185 kcal · 3 g protein · 21 g carbs · 10 g fat</p></div></section><section class="day" id="Tuesday"><h2>Tuesday · Full-body lift A · optional easy run</h2><p class="macro">2,103 kcal · 133 g protein · 246 g carbs · 69 g fat</p><p>Have your wrap at lunch and use the cottage cheese snack after lifting or split it around your session. If lifting and running together, have a banana beforehand if you need extra fuel.</p><div class="meal"><h3>Breakfast · Eggs, avocado toast & orange</h3><p>2 eggs, 2 slices whole-grain bread, 50 g avocado, 1 orange, 100 g plain 2% Greek yogurt.</p><p>Scramble eggs in a nonstick pan. Mash avocado onto toast and serve with orange and yogurt.</p><p class="macro">530 kcal · 31 g protein · 58 g carbs · 20 g fat</p></div><div class="meal"><h3>Lunch · Chicken hummus wrap & grapes</h3><p>1 large whole-wheat tortilla (about 70 g), 90 g chicken breast, 3 tbsp hummus, 1 cup shredded lettuce and cucumber, ½ cup grapes.</p><p>Spread hummus on the tortilla, layer chicken and vegetables, roll, and pack grapes separately.</p><p class="macro">503 kcal · 37 g protein · 56 g carbs · 14 g fat</p></div><div class="meal"><h3>Snack · Cottage cheese, pineapple & crackers</h3><p>150 g 2% cottage cheese, ¾ cup pineapple, 28 g whole-grain crackers.</p><p>Serve cottage cheese with pineapple. Pack crackers separately.</p><p class="macro">325 kcal · 20 g protein · 43 g carbs · 9 g fat</p></div><div class="meal"><h3>Dinner · Turkey marinara pasta</h3><p>100 g 93% lean ground turkey, 1½ cups whole-wheat pasta, ½ cup marinara, 1 cup spinach, 1 tsp olive oil, 10 g Parmesan.</p><p>Brown turkey in oil to 165°F. Add marinara and spinach, simmer 5 min, then toss with pasta and Parmesan.</p><p class="macro">610 kcal · 43 g protein · 70 g carbs · 18 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Dark chocolate & strawberries</h3><p>15 g dark chocolate, 1 cup strawberries.</p><p>Serve together.</p><p class="macro">135 kcal · 2 g protein · 19 g carbs · 8 g fat</p></div></section><section class="day" id="Wednesday"><h2>Wednesday · Volleyball · optional upper-body lift</h2><p class="macro">2,140 kcal · 125 g protein · 277 g carbs · 67 g fat</p><p>Use the banana and toast before volleyball and have your stir-fry afterward. If you lift earlier, have lunch between sessions when your schedule allows.</p><div class="meal"><h3>Breakfast · Apple granola yogurt bowl</h3><p>240 g plain 2% Greek yogurt, 35 g granola, 1 apple, 1 tbsp almond butter.</p><p>Dice the apple and spoon everything into a bowl.</p><p class="macro">530 kcal · 31 g protein · 61 g carbs · 22 g fat</p></div><div class="meal"><h3>Lunch · Turkey taco bowl</h3><p>100 g 93% lean ground turkey, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 30 g avocado, 15 g cheddar, 2 tbsp salsa.</p><p>Brown turkey with cumin and paprika to 165°F. Soften the vegetables in the same pan with a splash of water. Assemble and top with cheddar.</p><p class="macro">575 kcal · 42 g protein · 58 g carbs · 19 g fat</p></div><div class="meal"><h3>Snack · Banana & jam toast</h3><p>1 banana, 1 slice whole-grain toast, 1 tbsp jam.</p><p>Have this roughly 60–90 min before volleyball if it sits well. Drink water before and during play.</p><p class="macro">250 kcal · 5 g protein · 58 g carbs · 2 g fat</p></div><div class="meal"><h3>Dinner · Chicken veggie stir-fry</h3><p>110 g chicken breast, 1¼ cups rice, 1½ cups stir-fry vegetables, 2 tsp sesame oil, 1 tbsp low-sodium soy sauce, 1 tsp honey.</p><p>Sauté bite-size chicken in oil to 165°F. Add vegetables and cook until crisp-tender. Add soy sauce and honey, then serve over rice.</p><p class="macro">600 kcal · 44 g protein · 79 g carbs · 14 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Vanilla ice cream</h3><p>About ⅔ cup (90 g) vanilla ice cream.</p><p>Scoop into a bowl.</p><p class="macro">185 kcal · 3 g protein · 21 g carbs · 10 g fat</p></div></section><section class="day" id="Thursday"><h2>Thursday · Busy day · easy movement</h2><p class="macro">2,100 kcal · 131 g protein · 234 g carbs · 77 g fat</p><p>Your oats, tuna toast and yogurt snack work well when you need quick meals. A short walk or mobility session fits here.</p><div class="meal"><h3>Breakfast · Banana peanut butter oats</h3><p>½ cup rolled oats (40 g), ¾ cup 2% milk, 1 banana, 1 tbsp peanut butter, 100 g plain 2% Greek yogurt.</p><p>Simmer oats in milk until thick, about 5 min. Top with banana, peanut butter and yogurt.</p><p class="macro">520 kcal · 25 g protein · 71 g carbs · 17 g fat</p></div><div class="meal"><h3>Lunch · Tuna and white bean toast</h3><p>100 g drained light tuna in water, ½ cup drained white beans, 2 slices whole-grain bread, 1 cup chopped tomato and cucumber, 1 tbsp olive oil, lemon.</p><p>Toss tuna, beans and vegetables with oil and lemon. Serve over toast.</p><p class="macro">530 kcal · 42 g protein · 54 g carbs · 17 g fat</p></div><div class="meal"><h3>Snack · Yogurt, apple & almonds</h3><p>170 g plain 2% Greek yogurt, 1 apple, 20 g almonds.</p><p>Pack separately and eat when hungry or after lifting if dinner is later.</p><p class="macro">335 kcal · 22 g protein · 34 g carbs · 14 g fat</p></div><div class="meal"><h3>Dinner · Turkey marinara pasta</h3><p>100 g 93% lean ground turkey, 1 cup whole-wheat pasta, ½ cup marinara, 1 cup spinach, 1 tsp olive oil, 10 g Parmesan.</p><p>Brown turkey in oil to 165°F. Add marinara and spinach, simmer 5 min, then toss with pasta and Parmesan.</p><p class="macro">520 kcal · 39 g protein · 51 g carbs · 17 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Dark chocolate & strawberries</h3><p>25 g dark chocolate, 1 cup strawberries.</p><p>Serve together.</p><p class="macro">195 kcal · 3 g protein · 24 g carbs · 12 g fat</p></div></section><section class="day" id="Friday"><h2>Friday · Full-body lift B · optional easy run</h2><p class="macro">2,118 kcal · 133 g protein · 235 g carbs · 78 g fat</p><p>Pack the wrap and yogurt snack. If you train straight after work, use the apple before your session and eat the yogurt and almonds afterward.</p><div class="meal"><h3>Breakfast · Berry overnight oats</h3><p>½ cup rolled oats (40 g), 170 g plain 2% Greek yogurt, ½ cup 2% milk, ¾ cup berries, 1 tbsp chia, 2 tsp maple syrup.</p><p>Stir in a jar and chill overnight. Add berries before eating.</p><p class="macro">460 kcal · 30 g protein · 59 g carbs · 13 g fat</p></div><div class="meal"><h3>Lunch · Chicken hummus wrap & grapes</h3><p>1 large whole-wheat tortilla (about 70 g), 90 g chicken breast, 3 tbsp hummus, 1 cup shredded lettuce and cucumber, 1 cup grapes.</p><p>Spread hummus on the tortilla, layer chicken and vegetables, roll, and pack grapes separately.</p><p class="macro">555 kcal · 38 g protein · 70 g carbs · 14 g fat</p></div><div class="meal"><h3>Snack · Yogurt, apple & almonds</h3><p>170 g plain 2% Greek yogurt, 1 apple, 20 g almonds.</p><p>Pack separately and eat when hungry or after lifting if dinner is later.</p><p class="macro">335 kcal · 22 g protein · 34 g carbs · 14 g fat</p></div><div class="meal"><h3>Dinner · Beef tacos & corn</h3><p>100 g 90% lean ground beef, 2 small corn tortillas, ½ cup corn, 30 g avocado, 20 g cheddar, ½ cup shredded lettuce, 2 tbsp salsa.</p><p>Brown beef with cumin and paprika to 160°F, microwave the corn, and warm tortillas in a dry skillet. Assemble the tacos and serve with corn.</p><p class="macro">573 kcal · 40 g protein · 48 g carbs · 25 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Dark chocolate & strawberries</h3><p>25 g dark chocolate, 1 cup strawberries.</p><p>Serve together.</p><p class="macro">195 kcal · 3 g protein · 24 g carbs · 12 g fat</p></div></section><section class="day" id="Saturday"><h2>Saturday · Easy walk or rest</h2><p class="macro">2,130 kcal · 128 g protein · 229 g carbs · 80 g fat</p><p>Keep the day open. Have your milk and pear whenever it suits you.</p><div class="meal"><h3>Breakfast · Eggs, avocado toast & orange</h3><p>2 eggs, 2 slices whole-grain bread, 50 g avocado, 1 orange, 100 g plain 2% Greek yogurt.</p><p>Scramble eggs in a nonstick pan. Mash avocado onto toast and serve with orange and yogurt.</p><p class="macro">530 kcal · 31 g protein · 58 g carbs · 20 g fat</p></div><div class="meal"><h3>Lunch · Turkey taco bowl</h3><p>100 g 93% lean ground turkey, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 30 g avocado, 15 g cheddar, 2 tbsp salsa.</p><p>Brown turkey with cumin and paprika to 165°F. Soften the vegetables in the same pan with a splash of water. Assemble and top with cheddar.</p><p class="macro">575 kcal · 42 g protein · 58 g carbs · 19 g fat</p></div><div class="meal"><h3>Snack · Milk & pear</h3><p>1 cup 2% milk, 1 pear.</p><p>Pack the pear and have the milk chilled.</p><p class="macro">225 kcal · 9 g protein · 39 g carbs · 5 g fat</p></div><div class="meal"><h3>Dinner · Lemon salmon, potatoes & broccoli</h3><p>140 g salmon, 200 g potatoes, 1½ cups broccoli, 2 tsp olive oil, lemon.</p><p>Roast diced potatoes with half the oil at 425°F for 15 min. Add broccoli and salmon with remaining oil and lemon. Roast until potatoes soften and salmon reaches 145°F, about 12–15 min more.</p><p class="macro">615 kcal · 43 g protein · 53 g carbs · 26 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Vanilla ice cream</h3><p>About ⅔ cup (90 g) vanilla ice cream.</p><p>Scoop into a bowl.</p><p class="macro">185 kcal · 3 g protein · 21 g carbs · 10 g fat</p></div></section><section class="day" id="Sunday"><h2>Sunday · Optional easy run</h2><p class="macro">2,080 kcal · 134 g protein · 255 g carbs · 66 g fat</p><p>Have the yogurt bowl after your run, or eat the apple first and finish the bowl afterward if you prefer a smaller pre-run bite.</p><div class="meal"><h3>Breakfast · Apple granola yogurt bowl</h3><p>240 g plain 2% Greek yogurt, 35 g granola, 1 apple, 1 tbsp almond butter.</p><p>Dice the apple and spoon everything into a bowl.</p><p class="macro">530 kcal · 31 g protein · 61 g carbs · 22 g fat</p></div><div class="meal"><h3>Lunch · Chicken rice bowl</h3><p>100 g chicken breast, ¾ cup rice, ⅓ cup black beans, 1 cup peppers and onions, 50 g avocado, 1 tsp olive oil, 2 tbsp salsa.</p><p>Season chicken with cumin and paprika. Roast or pan-cook to 165°F. Sauté the peppers and onions in the oil and assemble.</p><p class="macro">550 kcal · 43 g protein · 59 g carbs · 16 g fat</p></div><div class="meal"><h3>Snack · Milk & pear</h3><p>1 cup 2% milk, 1 pear.</p><p>Pack the pear and have the milk chilled.</p><p class="macro">225 kcal · 9 g protein · 39 g carbs · 5 g fat</p></div><div class="meal"><h3>Dinner · Chicken veggie stir-fry</h3><p>110 g chicken breast, 1¼ cups rice, 1½ cups stir-fry vegetables, 2 tsp sesame oil, 1 tbsp low-sodium soy sauce, 1 tsp honey.</p><p>Sauté bite-size chicken in oil to 165°F. Add vegetables and cook until crisp-tender. Add soy sauce and honey, then serve over rice.</p><p class="macro">600 kcal · 44 g protein · 79 g carbs · 14 g fat</p></div><div class="meal"><h3>Dessert or evening snack · Peanut butter toast</h3><p>1 slice whole-grain toast, 1 tbsp peanut butter.</p><p>Spread peanut butter onto toast.</p><p class="macro">175 kcal · 7 g protein · 17 g carbs · 9 g fat</p></div></section>
 <section id="prep"><h2>Batch prep and storage</h2>
 <ol><li><strong>Sunday prep.</strong> Cook about 2 cups dry rice for about 6 cups cooked (5½ cups needed). Portion ¾ cup for Monday, Wednesday, Saturday and Sunday bowls and 1¼ cups for each stir-fry. Refrigerate the early-week portions promptly and freeze the later-week portions. Wash produce and portion Monday’s oats, Tuesday’s wrap filling and Wednesday’s snack.</li>
 <li><strong>Cook the proteins.</strong> Prepare 600 g cooked chicken for two rice bowls, two wraps and two stir-fries. Prepare 400 g cooked turkey for two taco bowls and two pasta dinners. Portion using the day-by-day weights. Freeze late-week servings right away, or cook a second batch on Thursday. Cook salmon on Monday and Saturday and the beef for Friday. Freeze raw fish and meat you will cook later in the week and thaw in the fridge.</li>
@@ -41,11 +41,11 @@ input[type=checkbox]{appearance:none;border:1px solid #71897b;border-radius:.5re
 <li>2 lb boneless chicken breast</li><li>1¼–1½ lb 93% lean ground turkey</li><li>½ lb 90% lean ground beef, or freeze the rest of a larger pack</li><li>Two salmon fillets totaling 12–14 oz raw</li><li>1 can light tuna in water, at least 100 g drained</li><li>6 eggs, about 52 oz plain 2% Greek yogurt, 1 quart 2% milk, 1 small tub 2% cottage cheese</li><li>Small blocks or bags of cheddar and Parmesan, 1 pint vanilla ice cream</li></ul></div>
 <div><h3>Produce</h3><ul><li>3 bananas, 4 apples, 2 pears, 2 oranges, 2 lemons, 3 avocados</li><li>1 small bunch grapes, 1 small tub pineapple, 1½ cups berries for oats, 3 cups strawberries</li><li>About 1¼ lb potatoes, 3 cups broccoli, 4 cups sliced peppers/onions, 3 cups stir-fry vegetables</li><li>1 small head lettuce, 1 cucumber, 1–2 tomatoes, 1 small bag spinach, ½ cup corn (frozen works)</li></ul></div>
 <div><h3>Grains, beans &amp; pantry</h3><ul><li>Whole-grain loaf (at least 9 slices), 2 large whole-wheat wraps, 2 small corn tortillas</li><li>Rolled oats (120 g), granola (70 g), rice (about 2 cups dry), whole-wheat pasta (about 5 oz dry), whole-grain crackers (28 g)</li><li>2 cans black beans, 1 can white beans, hummus (6 tbsp), salsa (10 tbsp), marinara (1 cup)</li><li>Almonds (40 g), almond butter, peanut butter, chia, maple syrup, jam, honey, dark chocolate (65 g)</li><li>Olive oil, sesame oil, low-sodium soy sauce, cumin, paprika, salt and pepper</li></ul></div></div>
-<p>Nutrition reference for generic foods. <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a></p></section>
+<p>Use this reference to look up generic food values. <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a></p></section>
 </section></main>
 <script>
 'use strict';
-const plans={
+const legacyPlans={
  Tue:{title:'Lower body & core',time:'45–55 min',tip:'After Monday volleyball, keep Tuesday comfortable. If her legs are heavy, do two sets per exercise, use lighter loads, or swap Tuesday and Thursday so Wednesday volleyball feels better.',items:[
  ['Leg press',3,'8–12',120,'Keep hips on the pad and knees tracking over toes.'],['Dumbbell Romanian deadlift',3,'8–12',120,'Soften knees, push hips back and keep weights close.'],['Reverse lunge',2,'8–10 per side',90,'Step back and drive through the front foot.'],['Seated leg curl',2,'10–15',75,'Control the return.'],['Dead bug',3,'10 per side',60,'Exhale and keep ribs down as opposite limbs extend.']]},
  Thu:{title:'Upper body & core',time:'45–55 min',tip:'After Wednesday volleyball, use a comfortable range on pressing. If shoulders are tired, lighten the press or skip it if it hurts.',items:[
@@ -53,13 +53,225 @@ const plans={
  Sat:{title:'Full body',time:'45–60 min',tip:'Use Saturday for steady work across the whole body. Keep Friday easy if legs or shoulders still feel tired.',items:[
  ['Goblet squat',3,'8–12',120,'Keep the weight close and sit between the hips.'],['Hip thrust',3,'8–12',120,'Pause at the top with ribs down.'],['Incline dumbbell press',3,'8–12',90,'Lower slowly and keep feet planted.'],['One-arm dumbbell row',3,'8–12 per side',90,'Brace with the free hand and pull toward the hip.'],['Forearm plank',3,'30–45 sec',60,'Keep ribs and pelvis stacked. Stop before form breaks.']]}
 };
+const plans={
+  "Mon": {
+    "title": "Easy movement & volleyball",
+    "time": "10–15 min optional + volleyball",
+    "tip": "If volleyball is on your calendar, let it be your main activity. An easy walk or a few minutes of gentle mobility is enough beforehand.",
+    "items": [
+      [
+        "Easy walk or mobility",
+        1,
+        "10–15 min",
+        0,
+        "Keep it relaxed and skip it if you are short on time."
+      ],
+      [
+        "Volleyball",
+        1,
+        "As scheduled min",
+        0,
+        "Log your time on court if you want."
+      ]
+    ],
+    "label": "Mon"
+  },
+  "Tuesday": {
+    "title": "Full body A or easy cardio",
+    "time": "35–45 min lifting",
+    "tip": "If your legs feel good after Monday volleyball, do the full-body lift. If you are sore, do two work sets per lift, skip the run, or choose easy cardio only.",
+    "items": [
+      [
+        "Leg press",
+        3,
+        "8–12",
+        120,
+        "Keep your hips on the pad. Swap in a dumbbell goblet squat if needed."
+      ],
+      [
+        "Dumbbell Romanian deadlift",
+        3,
+        "8–12",
+        120,
+        "Keep the weights close as you push your hips back. Use a light pair to start."
+      ],
+      [
+        "Dumbbell bench press",
+        3,
+        "8–12",
+        90,
+        "Keep your feet planted. A chest press machine also works."
+      ],
+      [
+        "Seated cable row",
+        3,
+        "8–12",
+        90,
+        "Pull your elbows back without rocking. Swap in a supported dumbbell row."
+      ],
+      [
+        "Dead bug",
+        2,
+        "8–10 per side",
+        60,
+        "Exhale as you extend opposite limbs. Keep your low back steady."
+      ],
+      [
+        "Optional easy run or cardio",
+        1,
+        "10–25 min",
+        0,
+        "Run near the low end of your usual distance if you also lift. An easy bike or brisk walk works too."
+      ]
+    ],
+    "label": "Tue"
+  },
+  "Wed": {
+    "title": "Volleyball & optional upper body",
+    "time": "20–30 min optional lifting + volleyball",
+    "tip": "If you lift today, keep it short and leave a few reps in reserve. If your shoulders feel tired or volleyball will be hard, choose volleyball alone or easy bike instead.",
+    "items": [
+      [
+        "Lat pulldown",
+        2,
+        "10–12",
+        90,
+        "Drive your elbows down smoothly. A supported dumbbell row is a substitute."
+      ],
+      [
+        "Neutral-grip dumbbell press",
+        2,
+        "8–12",
+        90,
+        "Use a comfortable range with palms facing each other. Skip it if your shoulder hurts."
+      ],
+      [
+        "Pallof press",
+        2,
+        "10 per side",
+        60,
+        "Press straight out without turning. Swap in a dead bug if the cable is busy."
+      ],
+      [
+        "Volleyball",
+        1,
+        "As scheduled min",
+        0,
+        "Log your time on court if you want."
+      ],
+      [
+        "Optional easy cardio",
+        1,
+        "10–20 min",
+        0,
+        "Use easy cycling or walking. If you jog after an easy match, keep it short and count it as one of your weekly runs."
+      ]
+    ],
+    "label": "Wed"
+  },
+  "Thursday": {
+    "title": "Busy-day recovery",
+    "time": "10–20 min optional",
+    "tip": "Fit in a walk or a few minutes of gentle mobility if you have time. You can also take the day off.",
+    "items": [
+      [
+        "Easy walk or mobility",
+        1,
+        "10–20 min",
+        0,
+        "Use the indoor track or walk outside. Keep the pace comfortable."
+      ]
+    ],
+    "label": "Thu"
+  },
+  "Fri": {
+    "title": "Full body B or easy cardio",
+    "time": "35–45 min lifting",
+    "tip": "Choose the full-body lift when you feel rested. You can add an easy run or make this a cardio-only day when you need a shorter session.",
+    "items": [
+      [
+        "Dumbbell goblet squat",
+        3,
+        "8–12",
+        120,
+        "Keep the dumbbell close and sit between your hips. Leg press is a good swap."
+      ],
+      [
+        "Dumbbell glute bridge",
+        3,
+        "10–15",
+        90,
+        "Pause at the top. Start with body weight or use a glute machine if available."
+      ],
+      [
+        "Incline dumbbell press",
+        3,
+        "8–12",
+        90,
+        "Lower with control. Swap in a chest press machine if the bench is busy."
+      ],
+      [
+        "Lat pulldown",
+        3,
+        "8–12",
+        90,
+        "Pull without leaning back. A supported dumbbell row also works."
+      ],
+      [
+        "Forearm plank",
+        2,
+        "20–40 sec",
+        60,
+        "Keep your ribs and pelvis stacked and stop before your form breaks."
+      ],
+      [
+        "Optional easy run or cardio",
+        1,
+        "10–30 min",
+        0,
+        "Keep your run conversational. If you are only doing cardio, use the higher end if it feels familiar."
+      ]
+    ],
+    "label": "Fri"
+  },
+  "Saturday": {
+    "title": "Saturday walk or rest",
+    "time": "15–30 min optional",
+    "tip": "Keep your Saturday open. A relaxed walk or easy mobility is plenty.",
+    "items": [
+      [
+        "Easy walk or mobility",
+        1,
+        "15–30 min",
+        0,
+        "Stay at a comfortable pace or take a full rest day."
+      ]
+    ],
+    "label": "Sat"
+  },
+  "Sun": {
+    "title": "Optional Sunday run",
+    "time": "1–3 easy miles",
+    "tip": "Run if your legs feel recovered. Start and finish with a few minutes of walking. If you are sore, walk or rest.",
+    "items": [
+      [
+        "Easy run, run/walk or walk",
+        1,
+        "1–3 easy miles if running",
+        0,
+        "Use a conversational effort. Alternate easy running with walking breaks if that feels better."
+      ]
+    ],
+    "label": "Sun"
+  }
+};
 const $=id=>document.getElementById(id);
 const key='gym-log-v1';
-const initial={day:'Tue',drafts:{},history:[]};
+const initial={day:'Tuesday',drafts:{},history:[]};
 let state=structuredClone(initial), readsFailed=false;
 try{
  const saved=JSON.parse(localStorage.getItem(key));
- if(saved && plans[saved.day] && saved.drafts && Array.isArray(saved.history)) state=saved;
+ if(saved && saved.drafts && Array.isArray(saved.history)) state={...saved,day:plans[saved.day]?saved.day:initial.day};
 }catch{readsFailed=true}
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(state));$('warning').textContent='';return true}
@@ -67,31 +279,32 @@ function persist(){
 }
 function draft(){return state.drafts[state.day] ??= plans[state.day].items.map(item=>Array.from({length:item[1]},()=>({weight:'',reps:'',done:false})))}
 function counts(rows){const sets=rows.flat();return [sets.filter(set=>set.done).length,sets.length]}
-function progress(){const [done,total]=counts(draft());$('count').textContent=done+' of '+total+' sets checked';$('progress').max=total;$('progress').value=done}
+function progress(){const [done,total]=counts(draft());$('count').textContent=done+' of '+total+' items checked';$('progress').max=total;$('progress').value=done}
 function make(tag,value){const node=document.createElement(tag);node.textContent=value;return node}
 function render(){
  const plan=plans[state.day];
  $('tabs').replaceChildren(...Object.keys(plans).map(day=>{
-  const button=make('button',day);button.setAttribute('aria-pressed',String(state.day===day));
+  const button=make('button',plans[day].label);button.setAttribute('aria-pressed',String(state.day===day));
   button.onclick=()=>{state.day=day;persist();$('status').textContent='';render()};
   return button;
  }));
  $('title').textContent=plan.title+' · '+plan.time;$('recovery').textContent=plan.tip;progress();
  $('exercises').replaceChildren(...plan.items.map(([name,,target,rest,cue],i)=>{
   const article=make('article','');
-  article.append(make('h3',name),make('p',draft()[i].length+' × '+target+' · Rest '+rest+' sec'),make('small',cue));
+  const cardio=rest===0;
+  article.append(make('h3',name),make('p',cardio?target.replace('As scheduled min','As scheduled'):draft()[i].length+' × '+target+' · Rest '+rest+' sec'),make('small',cue));
   draft()[i].forEach((set,j)=>{
-   const row=make('div','');row.className='row';row.append(make('span','Set '+(j+1)));
-   for(const [field,label] of [['weight','Load (lb)'],['reps',target.includes('sec')?'Seconds':target.includes('side')?'Reps / side':'Reps']]){
+   const row=make('div','');row.className=cardio?'row cardio':'row';row.append(make('span',cardio?'Activity':'Set '+(j+1)));
+   for(const [field,label] of cardio?[['reps','Minutes']]:[['weight','Load (lb)'],['reps',target.includes('sec')?'Seconds':target.includes('side')?'Reps / side':'Reps']]){
     const wrapper=make('label',label),input=document.createElement('input');
     input.type='number';input.inputMode=field==='weight'?'decimal':'numeric';input.min='0';input.step=field==='weight'?'any':'1';input.value=set[field];
-    input.setAttribute('aria-label',name+' set '+(j+1)+' '+label);
+    input.setAttribute('aria-label',name+(cardio?' ':' set '+(j+1)+' ')+label);
     input.oninput=()=>{if(input.validity.valid){set[field]=input.value;persist()}};
     input.onblur=()=>{if(!input.validity.valid)input.value=set[field]};
     wrapper.append(input);row.append(wrapper);
    }
    const wrapper=make('label','Done'), box=document.createElement('input');box.type='checkbox';box.checked=set.done;
-   box.setAttribute('aria-label','Complete '+name+' set '+(j+1));
+   box.setAttribute('aria-label','Complete '+name+(cardio?'':' set '+(j+1)));
    box.onchange=()=>{set.done=box.checked;persist();progress()};
    wrapper.append(box);row.append(wrapper);article.append(row);
   });
@@ -103,11 +316,12 @@ function renderHistory(){
  $('clear').hidden=!state.history.length;
  $('history').replaceChildren(...(state.history.length?state.history.map(session=>{
   const detail=make('details',''), [done,total]=counts(session.rows);
+  const plan=plans[session.day] ?? legacyPlans[session.day];
   const date=new Date(session.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
-  detail.append(make('summary',date+' · '+plans[session.day].title+' · '+done+'/'+total+' sets'));
+  detail.append(make('summary',date+' · '+plan.title+' · '+done+'/'+total+' checked'));
   session.rows.forEach((sets,i)=>{
-   const [name,,target]=plans[session.day].items[i];
-   const logged=sets.flatMap((set,j)=>set.done||set.weight!==''||set.reps!==''?[make('li','Set '+(j+1)+' · '+(set.done?'Checked':'Unchecked')+(set.weight===''?'':' · '+set.weight+' lb')+(set.reps===''?'':' · '+set.reps+(target.includes('sec')?' sec':target.includes('side')?' reps / side':' reps')))]:[]);
+   const [name,,target,rest]=plan.items[i];
+   const logged=sets.flatMap((set,j)=>set.done||set.weight!==''||set.reps!==''?[make('li',(rest===0?'Activity':'Set '+(j+1))+' · '+(set.done?'Checked':'Unchecked')+(set.weight===''?'':' · '+set.weight+' lb')+(set.reps===''?'':' · '+set.reps+(rest===0?' min':target.includes('sec')?' sec':target.includes('side')?' reps / side':' reps')))]:[]);
    if(logged.length){const list=make('ul','');list.append(...logged);detail.append(make('strong',name),list)}
   });
   return detail;
@@ -135,4 +349,3 @@ if(readsFailed)$('warning').textContent='The browser could not read stored worko
 persist();
 </script>
 </html>
-
