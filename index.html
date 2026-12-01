@@ -55,14 +55,17 @@ input[type=checkbox]{appearance:none;border:1px solid #71897b;border-radius:.5re
 <p>Use this reference to look up generic food values. <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a></p></section>
 </section>
 <section class="summary" id="energy" aria-labelledby="energyTitle">
-<h2 id="energyTitle">Your daily calories</h2>
+<h2 id="energyTitle">Your daily calories and weight</h2>
 <div class="metrics">
 <label>Date<input id="energy-date" type="date"></label>
 <label>Calories eaten (Cronometer)<input id="energy-intake" type="number" inputmode="numeric" min="0" max="20000"></label>
 <label>Total calories burned (Oura)<input id="energy-total" type="number" inputmode="numeric" min="1" max="20000"></label>
 <label>Active calories (optional)<input id="energy-active" type="number" inputmode="numeric" min="0" max="20000"></label>
+<label>Body weight (lb, optional)<input id="energy-weight" type="number" inputmode="decimal" min="1" max="1500" step="0.1"></label>
 </div>
 <p id="energyBalance" aria-live="polite"></p><p id="energyAverage"></p>
+<p id="weightTrend" aria-live="polite"></p>
+<p>For gradual weight loss, look at your average weight over several weeks alongside your energy and workout recovery. If you choose to weigh in, use similar conditions each time. You can compare weeks once you have at least two weigh-ins in each seven-day window.</p>
 <p>Enter your full-day intake from Cronometer and <strong>Total Burn</strong> from Oura or an equivalent full-day estimate. Your balance is intake minus total burn. Total Burn already includes activity, so the optional active calories are for reference. Use completed days and look at the trend because wearable estimates can vary. <a href="https://support.ouraring.com/hc/en-us/articles/360025576833-How-Oura-Measures-Steps-Activity">Oura’s burn metrics</a></p>
 <button id="exportLog">Download your log to share</button>
 <small>Your entries stay on this browser. Send the downloaded file if you want someone to see a copy of your saved workouts and daily calories.</small>
@@ -419,7 +422,7 @@ $('clear').onclick=()=>{
 };
 
 const localDay=date=>new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
-const energyFields=['intake','total','active'];
+const energyFields=['intake','total','active','weight'];
 const sessionFields=['liftMinutes','rir','distance','runningMinutes','effort'];
 state.energy ??= {};
 state.sessionDrafts ??= {};
@@ -482,6 +485,19 @@ function showEnergy(){
  const pairs=Object.entries(state.energy).filter(([day,r])=>day>=localDay(start)&&day<=energyDay&&r.intake!==undefined&&r.total!==undefined);
  const average=pairs.length?Math.round(pairs.reduce((sum,[,r])=>sum+Number(r.intake)-Number(r.total),0)/pairs.length):null;
  $('energyAverage').textContent=average===null?'Your seven-day average will appear once at least one day has both entries.':'Seven-day average ('+pairs.length+'/7 days logged): '+(average===0?'0 kcal/day':Math.abs(average).toLocaleString()+' kcal/day '+(average<0?'deficit':'surplus'))+'.';
+ const previousEnd=new Date(start);previousEnd.setDate(previousEnd.getDate()-1);
+ const previousStart=new Date(start);previousStart.setDate(previousStart.getDate()-7);
+ const weights=(from,to)=>Object.entries(state.energy)
+  .filter(([day,entry])=>day>=localDay(from)&&day<=localDay(to)&&Number(entry.weight)>0)
+  .map(([,entry])=>Number(entry.weight));
+ const current=weights(start,end), previous=weights(previousStart,previousEnd);
+ const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
+ let trend=current.length?'Last 7 days: '+mean(current).toFixed(1)+' lb average ('+current.length+' '+(current.length===1?'weigh-in':'weigh-ins')+').':'Log your weight on any date to see your seven-day average.';
+ if(current.length>=2&&previous.length>=2){
+  const change=Math.round((mean(current)-mean(previous))*10)/10;
+  trend+=change===0?' No change from the previous 7-day average.':' '+Math.abs(change).toFixed(1)+' lb '+(change<0?'lower':'higher')+' than your previous 7-day average.';
+ }
+ $('weightTrend').textContent=trend;
 }
 $('energy-date').value=energyDay;
 $('energy-date').onchange=()=>{if($('energy-date').value){energyDay=$('energy-date').value;showEnergy()}};
